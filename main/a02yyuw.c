@@ -69,7 +69,7 @@ int measure() {
     return DistanceSensor_A02YYUW_MEASSUREMENT_STATUS_OK;
 }
 
-void loopA02yyuw() {
+void loopA02yyuw(void* arg) {
     vTaskDelay(pdMS_TO_TICKS(3000));
     while (1) {
         int measurementStatus;

@@ -12,6 +12,7 @@
 #include "esp_netif.h"
 #include "esp_eth_driver.h"
 #include "esp_eth_mac.h"
+#include "esp_eth_phy_lan87xx.h"
 #include "esp_mac.h"
 
 #define CONFIG_CONNECT_ETHERNET 1
@@ -62,15 +63,6 @@ static void eth_on_got_ip(void* arg, esp_event_base_t event_base,
     }
     ESP_LOGI(TAG, "Got IPv4 event: Interface \"%s\" address: " IPSTR, esp_netif_get_desc(event->esp_netif), IP2STR(&event->ip_info.ip));
     xSemaphoreGive(s_semph_get_ip_addrs);
-}
-
-static void eth_event_handler(void* arg, esp_event_base_t event_base, int32_t event_id, void* event_data) {
-    if (event_id == ETHERNET_EVENT_DISCONNECTED) {
-        ESP_LOGI("ETH", "Ethernet disconnected");
-    }
-    else if (event_id == ETHERNET_EVENT_CONNECTED) {
-        ESP_LOGW("ETH", "Ethernet connected");
-    }
 }
 
 static esp_eth_handle_t s_eth_handle = NULL;

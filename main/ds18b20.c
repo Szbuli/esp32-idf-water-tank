@@ -24,7 +24,7 @@ void publishTemperature(const char* temperature) {
     esp_mqtt_client_enqueue(mqtt_client, MQTT_WATER_TEMP_TOPIC, temperature, 0, 0, 0, true);
 }
 
-void loopDs18b20() {
+void loopDs18b20(void* arg) {
     float temperature;
     esp_err_t res;
     vTaskDelay(pdMS_TO_TICKS(3000));

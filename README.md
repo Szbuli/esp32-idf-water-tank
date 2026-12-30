@@ -66,7 +66,7 @@ This project is developed using **Visual Studio Code** with the **ESP-IDF extens
 1. **Install VS Code**: [Visual Studio Code](https://code.visualstudio.com)  
 2. **Install ESP-IDF Extension**: `espressif.esp-idf-extension`  
 3. **Follow the ESP-IDF Setup Wizard** to install:
-   - ESP-IDF framework  
+   - ESP-IDF framework (**v6.1 or newer**)  
    - Python dependencies  
    - Required tools (CMake, Ninja, etc.)  
 
