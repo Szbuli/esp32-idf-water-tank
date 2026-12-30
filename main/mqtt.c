@@ -1,3 +1,5 @@
+#include <stdlib.h>
+#include <string.h>
 #include "esp_event.h"
 #include "mqtt_client.h"
 #include "credentials.h"
@@ -57,6 +59,9 @@ void mqttEventData(esp_mqtt_event_handle_t event) {
     else {
         ESP_LOGW(TAG, "topic not matched %s", topic);
     }
+
+    free(topic);
+    free(payload);
 }
 
 
