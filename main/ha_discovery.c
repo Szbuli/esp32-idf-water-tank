@@ -3,8 +3,7 @@
 #include "mqtt.h"
 #include "mqtt_topics.h"
 #include "esp_log.h"
-
-#define VERSION "1.0.0"
+#include "esp_app_desc.h"
 
 static const char* TAG = "ha-discovery";
 
@@ -13,7 +12,7 @@ static bool isPublished = false;
 void addDeviceConfig(cJSON* root) {
     cJSON* device;
     device = cJSON_CreateObject();
-    cJSON_AddStringToObject(device, "sw_version", VERSION);
+    cJSON_AddStringToObject(device, "sw_version", esp_app_get_description()->version);
     cJSON_AddStringToObject(device, "manufacturer", "zbl");
     cJSON_AddStringToObject(device, "identifiers", MQTT_DEVICE_ID);
     cJSON_AddStringToObject(device, "name", "Water tank");

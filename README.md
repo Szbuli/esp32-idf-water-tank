@@ -66,7 +66,7 @@ This project is developed using **Visual Studio Code** with the **ESP-IDF extens
 1. **Install VS Code**: [Visual Studio Code](https://code.visualstudio.com)  
 2. **Install ESP-IDF Extension**: `espressif.esp-idf-extension`  
 3. **Follow the ESP-IDF Setup Wizard** to install:
-   - ESP-IDF framework  
+   - ESP-IDF framework (**v6.1 or newer**)  
    - Python dependencies  
    - Required tools (CMake, Ninja, etc.)  
 
@@ -76,6 +76,30 @@ This project is developed using **Visual Studio Code** with the **ESP-IDF extens
    - **Monitor** serial output using `ESP-IDF: Monitor`  
 
 > ⚠️ **Make sure the correct ESP32 target** (e.g., `esp32`, `esp32s3`) is selected in your workspace settings.
+
+## 📡 Remote Update and Log (OTA)
+
+After the first flash over the serial adapter, the firmware can be updated over the network.
+
+Define a random token in `include/credentials.h` (this file is not in git):
+
+```c
+#define OTA_TOKEN "<random token>"
+```
+
+Build the project, then run:
+
+```
+python tools/ota.py <device-ip> update
+python tools/ota.py <device-ip> log
+python tools/ota.py <device-ip> status
+```
+
+- The pumps are turned off before the device restarts.
+- A new firmware is kept only if it runs for a minute without a crash and connects to MQTT. Otherwise the previous one is restored, after 5 minutes at the latest.
+- `log` follows the log of the device, which keeps the last 8 KB in memory.
+
+> ⚠️ **Note:** The connection is plain HTTP, and the firmware contains the MQTT password. Use it only on the local network or over a VPN, and never forward the port to the internet.
 
 ## 🧰 Deployment & Serial Communication
 

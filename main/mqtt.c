@@ -7,6 +7,7 @@
 #include "pump.h"
 #include "a02yyuw.h"
 #include "ha_discovery.h"
+#include "ota.h"
 
 #define BROKER_URL "mqtts://mqtt.zbl.app"
 
@@ -65,6 +66,7 @@ void mqtt_event_handler(void* handler_args, esp_event_base_t base, int32_t event
     switch ((esp_mqtt_event_id_t)event_id) {
     case MQTT_EVENT_CONNECTED:
         ESP_LOGI(TAG, "MQTT_EVENT_CONNECTED");
+        ota_set_mqtt_connected(true);
 
         esp_mqtt_client_enqueue(mqtt_client, MQTT_STATUS_TOPIC, ONLINE_PAYLOAD, 0, 0, true, true);
 
@@ -78,6 +80,7 @@ void mqtt_event_handler(void* handler_args, esp_event_base_t base, int32_t event
         break;
     case MQTT_EVENT_DISCONNECTED:
         ESP_LOGI(TAG, "MQTT_EVENT_DISCONNECTED");
+        ota_set_mqtt_connected(false);
         break;
     case MQTT_EVENT_SUBSCRIBED:
         ESP_LOGV(TAG, "MQTT_EVENT_SUBSCRIBED, msg_id=%d", event->msg_id);

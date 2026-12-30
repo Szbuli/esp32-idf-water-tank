@@ -83,7 +83,7 @@ void readOverflowSensor() {
     counter++;
 }
 
-void loopOverflow() {
+void loopOverflow(void* arg) {
     while (1) {
         readOverflowSensor();
 
