@@ -24,6 +24,28 @@ void publishTemperature(const char* temperature) {
     esp_mqtt_client_enqueue(mqtt_client, MQTT_WATER_TEMP_TOPIC, temperature, 0, 0, 0, true);
 }
 
+// tells apart the wiring faults behind a missing answer
+static void logBusState() {
+    gpio_set_direction(SENSOR_GPIO, GPIO_MODE_INPUT);
+    gpio_set_pull_mode(SENSOR_GPIO, GPIO_PULLUP_ONLY);
+    vTaskDelay(pdMS_TO_TICKS(20));
+    int levelWithPullUp = gpio_get_level(SENSOR_GPIO);
+    gpio_set_pull_mode(SENSOR_GPIO, GPIO_PULLDOWN_ONLY);
+    vTaskDelay(pdMS_TO_TICKS(20));
+    int levelWithPullDown = gpio_get_level(SENSOR_GPIO);
+    gpio_set_pull_mode(SENSOR_GPIO, GPIO_FLOATING);
+
+    if (!levelWithPullUp) {
+        ESP_LOGW(TAG, "data line is held low: short to GND or reversed sensor");
+    }
+    else if (!levelWithPullDown) {
+        ESP_LOGW(TAG, "data line is floating: no external pull-up, or the wire is not connected");
+    }
+    else {
+        ESP_LOGW(TAG, "data line and pull-up are fine, but no sensor answers");
+    }
+}
+
 void loopDs18b20(void* arg) {
     float temperature;
     esp_err_t res;
@@ -33,6 +55,7 @@ void loopDs18b20(void* arg) {
         res = ds18b20_measure_and_read(SENSOR_GPIO, DS18X20_ANY, &temperature);
         if (res != ESP_OK) {
             ESP_LOGE(TAG, "Could not read from sensor: %d (%s)", res, esp_err_to_name(res));
+            logBusState();
             publishTemperature("");
         }
         else {

@@ -24,6 +24,7 @@
 static const char* TAG = "a02yyuw";
 
 int distance;
+static int rawDistance = -1; // last distance with a valid checksum, even if out of range
 
 bool _checkSum(unsigned char data[]) {
     return ((data[0] + data[1] + data[2]) & 0x00FF) == data[3];
@@ -58,6 +59,7 @@ int measure() {
     }
 
     meassuredDistance = ((data[1] << 8) + data[2]);
+    rawDistance = meassuredDistance;
 
     ESP_LOGV(TAG, "dist: %d", meassuredDistance);
 
@@ -82,16 +84,22 @@ static bool measureMedian(int* medianMm) {
     int samples[BURST_SAMPLES];
     int count = 0;
     int measurementStatus = DistanceSensor_A02YYUW_MEASSUREMENT_STATUS_OK;
+    int silent = 0, badChecksum = 0, tooClose = 0, tooFar = 0;
 
     for (int attempt = 0; attempt < BURST_MAX_ATTEMPTS && count < BURST_SAMPLES; attempt++) {
         measurementStatus = measure();
         if (measurementStatus == DistanceSensor_A02YYUW_MEASSUREMENT_STATUS_OK) {
             samples[count++] = distance;
         }
+        silent += measurementStatus == DistanceSensor_A02YYUW_MEASSUREMENT_STATUS_ERROR_SERIAL;
+        badChecksum += measurementStatus == DistanceSensor_A02YYUW_MEASSUREMENT_STATUS_ERROR_CHECK_SUM;
+        tooClose += measurementStatus == DistanceSensor_A02YYUW_MEASSUREMENT_STATUS_ERROR_MIN_LIMIT;
+        tooFar += measurementStatus == DistanceSensor_A02YYUW_MEASSUREMENT_STATUS_ERROR_MAX_LIMIT;
     }
 
     if (count < BURST_MIN_SAMPLES) {
-        ESP_LOGW(TAG, "only %d valid measurements, last status: %d", count, measurementStatus);
+        ESP_LOGW(TAG, "only %d valid measurements, no data: %d, bad checksum: %d, too close: %d, too far: %d, last raw distance: %d mm",
+            count, silent, badChecksum, tooClose, tooFar, rawDistance);
         return false;
     }
 
