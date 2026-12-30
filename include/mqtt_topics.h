@@ -12,6 +12,8 @@
 #define MQTT_SENSOR_HEIGHT_TOPIC "smarthome/" MQTT_DEVICE_ID "/water-level/sensor-height"
 #define MQTT_OVERFLOW_SENSOR_TOPIC "smarthome/" MQTT_DEVICE_ID "/water-level/overflow"
 #define MQTT_MAX_WATER_LEVEL_TOPIC "smarthome/" MQTT_DEVICE_ID "/water-level/max-water-level"
+#define MQTT_TANK_FOOTPRINT_TOPIC "smarthome/" MQTT_DEVICE_ID "/water-tank/footprint"
+#define MQTT_WATER_TANK_CURRENT_VOLUME_TOPIC "smarthome/" MQTT_DEVICE_ID "/water-tank/current-volume"
 
 #define MQTT_HA_DISCOVERY_WATER_TEMP_TOPIC "homeassistant/sensor/" MQTT_DEVICE_ID "/water-temperature/config"
 #define MQTT_HA_DISCOVERY_PUMP_TOPIC "homeassistant/switch/" MQTT_DEVICE_ID "/pump/config"
@@ -23,6 +25,8 @@
 #define MQTT_HA_DISCOVERY_SENSOR_LEVEL_TOPIC "homeassistant/number/" MQTT_DEVICE_ID "/water-level-sensor-height/config"
 #define MQTT_HA_DISCOVERY_OVERFLOW_SENSOR_LEVEL_TOPIC "homeassistant/binary_sensor/" MQTT_DEVICE_ID "/overflow-sensor/config"
 #define MQTT_HA_DISCOVERY_MAX_WATER_LEVEL__TOPIC "homeassistant/number/" MQTT_DEVICE_ID "/max-water-level/config"
+#define MQTT_HA_DISCOVERY_TANK_FOOTPRINT_TOPIC "homeassistant/number/" MQTT_DEVICE_ID "/tank-footprint/config"
+#define MQTT_HA_DISCOVERY_WATER_TANK_CURRENT_VOLUME_TOPIC "homeassistant/sensor/" MQTT_DEVICE_ID "/tank-current-volume/config"
 
 #define ONLINE_PAYLOAD "online"
 #define OFFLINE_PAYLOAD "offline"

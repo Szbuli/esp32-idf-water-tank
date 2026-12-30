@@ -7,7 +7,7 @@
 #include "mqtt_topics.h"
 #include "overflow.h"
 #include "pump.h"
-#include "a02yyuw.h"
+#include "water_level.h"
 #include "ha_discovery.h"
 #include "ota.h"
 
@@ -53,6 +53,9 @@ void mqttEventData(esp_mqtt_event_handle_t event) {
     else if (strcmp(topic, MQTT_MAX_WATER_LEVEL_TOPIC) == 0) {
         persistMaxWaterLevel(atoi(payload));
     }
+    else if (strcmp(topic, MQTT_TANK_FOOTPRINT_TOPIC) == 0) {
+        persistTankFootprint(strtof(payload, NULL));
+    }
     else if (strcmp(topic, MQTT_OVERFLOW_PUMP_MODE_TOPIC) == 0) {
         persistOverflowPumpAutoMode((char)payload[0] == 'a');
     }
@@ -80,6 +83,7 @@ void mqtt_event_handler(void* handler_args, esp_event_base_t base, int32_t event
         esp_mqtt_client_subscribe(mqtt_client, MQTT_SENSOR_HEIGHT_TOPIC, 0);
         esp_mqtt_client_subscribe(mqtt_client, MQTT_MAX_WATER_LEVEL_TOPIC, 0);
         esp_mqtt_client_subscribe(mqtt_client, MQTT_OVERFLOW_PUMP_MODE_TOPIC, 0);
+        esp_mqtt_client_subscribe(mqtt_client, MQTT_TANK_FOOTPRINT_TOPIC, 0);
 
         publishHaDiscovery();
         break;

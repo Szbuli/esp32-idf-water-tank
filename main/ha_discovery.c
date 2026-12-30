@@ -152,6 +152,46 @@ void publishMaxWaterLevelDiscovery() {
     cJSON_Delete(root);
 }
 
+void publishTankFootprintDiscovery() {
+    ESP_LOGI(TAG, "publish TankFootprintDiscovery");
+    cJSON* root;
+    root = cJSON_CreateObject();
+    cJSON_AddStringToObject(root, "name", "Tank footprint");
+    cJSON_AddStringToObject(root, "availability_topic", MQTT_STATUS_TOPIC);
+    cJSON_AddStringToObject(root, "state_topic", MQTT_TANK_FOOTPRINT_TOPIC);
+    cJSON_AddStringToObject(root, "command_topic", MQTT_TANK_FOOTPRINT_TOPIC);
+    cJSON_AddStringToObject(root, "unique_id", MQTT_TANK_FOOTPRINT_TOPIC);
+    cJSON_AddStringToObject(root, "unit_of_measurement", "m²");
+    cJSON_AddNumberToObject(root, "min", 0.01);
+    cJSON_AddNumberToObject(root, "max", 100.0);
+    cJSON_AddNumberToObject(root, "step", 0.01);
+    cJSON_AddStringToObject(root, "entity_category", "config");
+    cJSON_AddBoolToObject(root, "retain", true);
+
+    addDeviceConfig(root);
+
+    publishJson(MQTT_HA_DISCOVERY_TANK_FOOTPRINT_TOPIC, root);
+    cJSON_Delete(root);
+}
+
+void publishTankCurrentVolumeDiscovery() {
+    ESP_LOGI(TAG, "publish TankCurrentVolumeDiscovery");
+    cJSON* root;
+    root = cJSON_CreateObject();
+    cJSON_AddStringToObject(root, "name", "Water volume");
+    cJSON_AddStringToObject(root, "availability_topic", MQTT_STATUS_TOPIC);
+    cJSON_AddStringToObject(root, "device_class", "volume_storage");
+    cJSON_AddStringToObject(root, "state_class", "measurement");
+    cJSON_AddStringToObject(root, "state_topic", MQTT_WATER_TANK_CURRENT_VOLUME_TOPIC);
+    cJSON_AddStringToObject(root, "unique_id", MQTT_WATER_TANK_CURRENT_VOLUME_TOPIC);
+    cJSON_AddStringToObject(root, "unit_of_measurement", "m³");
+
+    addDeviceConfig(root);
+
+    publishJson(MQTT_HA_DISCOVERY_WATER_TANK_CURRENT_VOLUME_TOPIC, root);
+    cJSON_Delete(root);
+}
+
 void publishPumpHaDiscovery() {
     ESP_LOGI(TAG, "publish PumpHaDiscovery");
     cJSON* root;
@@ -227,6 +267,8 @@ void publishHaDiscovery() {
     publishSensorHeightDiscovery();
     publishOverflowSensorDiscovery();
     publishMaxWaterLevelDiscovery();
+    publishTankFootprintDiscovery();
+    publishTankCurrentVolumeDiscovery();
     publishPumpHaDiscovery();
     publishOverflowPumpHaDiscovery();
     publishOverflowPumpModeDiscovery();

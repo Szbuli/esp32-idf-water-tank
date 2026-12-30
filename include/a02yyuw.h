@@ -27,6 +27,3 @@ enum A02YYUW_MEASSUREMENT_STATUS {
 };
 
 void initA02yyuw();
-void persistSensorHeight(int sensorHeight);
-void persistMaxWaterLevel(int maxWaterLevel);
-
